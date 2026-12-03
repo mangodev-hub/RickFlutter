@@ -1,176 +1,47 @@
-import 'dart:convert';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:http/http.dart' as http;
 
-void main() {
-  runApp(const PokemonApp());
+import 'screens/character_list_screen.dart';
+import 'services/rick_and_morty_api.dart';
+import 'theme/app_theme.dart';
+import 'widgets/message_view.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await initializeDateFormatting('es');
+
+  // Si un widget falla al construirse, mostrar un mensaje amable
+  // en lugar de la caja gris (release) o la pantalla roja (debug).
+  ErrorWidget.builder = (details) => const Material(
+        color: kBackground,
+        child: MessageView(
+          icon: Icons.sentiment_dissatisfied_outlined,
+          title: 'Algo salió mal',
+          message: 'No pudimos mostrar esta parte de la app.',
+        ),
+      );
+
+  runApp(RickAndMortyApp(api: RickAndMortyApi()));
 }
 
-class PokemonApp extends StatelessWidget {
-  const PokemonApp({super.key});
+class RickAndMortyApp extends StatelessWidget {
+  const RickAndMortyApp({super.key, required this.api});
+
+  final RickAndMortyApi api;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Pokémon API',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.blue,
-        ),
-        useMaterial3: true,
+      title: 'Rick and Morty',
+      theme: buildAppTheme(),
+      scrollBehavior: const AppScrollBehavior(),
+      // Respeta el tamaño de texto del sistema sin romper el diseño.
+      builder: (context, child) => MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1.3,
+        child: child!,
       ),
-      home: const PokemonList(),
-    );
-  }
-}
-
-class PokemonList extends StatefulWidget {
-  const PokemonList({super.key});
-
-  @override
-  State<PokemonList> createState() => _PokemonListState();
-}
-
-class _PokemonListState extends State<PokemonList> {
-  List<Map<String, dynamic>> _pokemonList = [];
-
-  bool _isLoading = false;
-
-  String? _errorMessage;
-
-  @override
-  void initState() {
-    super.initState();
-    fetchPokemon();
-  }
-
-  Future<void> fetchPokemon() async {
-    setState(() {
-      _isLoading = true;
-      _errorMessage = null;
-    });
-
-    final url = Uri.parse(
-      'https://pokeapi.co/api/v2/pokemon?limit=50',
-    );
-
-    try {
-      final response = await http.get(url);
-
-      if (response.statusCode != 200) {
-        throw Exception('Error al cargar los Pokémon.');
-      }
-
-      final data = jsonDecode(response.body);
-      final List results = data['results'];
-
-      List<Map<String, dynamic>> pokemonWithImages = [];
-
-      for (var pokemon in results) {
-        final detailsResponse = await http.get(
-          Uri.parse(pokemon['url']),
-        );
-
-        if (detailsResponse.statusCode == 200) {
-          final detailsData = jsonDecode(
-            detailsResponse.body,
-          );
-
-          pokemonWithImages.add({
-            'name': pokemon['name'],
-            'image': detailsData['sprites']['front_default'],
-          });
-        }
-      }
-
-      if (!mounted) return;
-
-      setState(() {
-        _pokemonList = pokemonWithImages;
-      });
-
-    } catch (e) {
-      if (!mounted) return;
-
-      setState(() {
-        _errorMessage = 'Error al cargar los Pokémon: $e';
-      });
-
-      debugPrint('Error: $e');
-
-    } finally {
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-        });
-      }
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Lista de Pokémon'),
-        actions: [
-          IconButton(
-            onPressed: _isLoading ? null : fetchPokemon,
-            icon: const Icon(Icons.refresh),
-          ),
-        ],
-      ),
-      body: buildBody(),
-    );
-  }
-
-  Widget buildBody() {
-    if (_isLoading) {
-      return const Center(
-        child: CircularProgressIndicator(),
-      );
-    }
-
-    if (_errorMessage != null) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(_errorMessage!),
-            const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: fetchPokemon,
-              child: const Text('Reintentar'),
-            ),
-          ],
-        ),
-      );
-    }
-
-    return ListView.builder(
-      itemCount: _pokemonList.length,
-      itemBuilder: (context, index) {
-        final pokemon = _pokemonList[index];
-
-        return ListTile(
-          leading: pokemon['image'] != null
-              ? Image.network(
-                  pokemon['image'],
-                  width: 60,
-                  height: 60,
-                  errorBuilder: (context, error, stackTrace) {
-                    return const Icon(
-                      Icons.image_not_supported,
-                    );
-                  },
-                )
-              : const Icon(Icons.image_not_supported),
-          title: Text(
-            pokemon['name'].toString().toUpperCase(),
-          ),
-          subtitle: Text('Pokémon #${index + 1}'),
-        );
-      },
+      home: CharacterListScreen(api: api),
     );
   }
 }

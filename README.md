@@ -1,680 +1,162 @@
-# ⚡ Pokémon API – Flutter
+# 🛸 Rick and Morty – Flutter
 
-![Flutter](https://img.shields.io/badge/Flutter-SDK-02569B?logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-Language-0175C2?logo=dart&logoColor=white)
-![REST API](https://img.shields.io/badge/API-REST-green)
+![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-3.14-0175C2?logo=dart&logoColor=white)
+![API](https://img.shields.io/badge/API-Rick%20and%20Morty-97CE4C)
 ![Material Design](https://img.shields.io/badge/Material-Design%203-757575)
 ![Version](https://img.shields.io/badge/version-1.1.0-blue)
-![Status](https://img.shields.io/badge/status-educational-orange)
 
-## 📖 Descripción
+Aplicación móvil hecha con Flutter que consume la API pública de
+[Rick and Morty](https://rickandmortyapi.com/). Muestra los personajes de la
+serie, con su estado, especie, ubicación y los episodios en los que aparecen.
+Todo el contenido se presenta en español.
 
-Aplicación móvil multiplataforma desarrollada con Flutter y Dart que
-consume la API REST pública de Pokémon (PokéAPI).
+## 📸 Capturas
 
-La aplicación permite consultar un listado de Pokémon, recuperar sus
-imágenes y presentar la información mediante una interfaz gráfica
-basada en Material Design.
-
-Este proyecto tiene un propósito académico y está orientado al
-aprendizaje del desarrollo de aplicaciones móviles, consumo de
-servicios REST y gestión del estado en Flutter.
-
-## 🎯 Objetivos de aprendizaje
-
-Al finalizar la revisión e implementación de este proyecto, el
-estudiante estará en capacidad de:
-
-- Comprender la estructura de un proyecto Flutter.
-- Diferenciar StatelessWidget y StatefulWidget.
-- Gestionar el estado mediante setState().
-- Comprender el ciclo de vida de un StatefulWidget.
-- Consumir servicios REST mediante peticiones HTTP.
-- Procesar información en formato JSON.
-- Implementar programación asíncrona con Future, async y await.
-- Construir listas dinámicas mediante ListView.builder().
-- Cargar imágenes desde Internet.
-- Gestionar estados de carga y errores de conexión.
-- Administrar y actualizar dependencias de Flutter.
-- Generar aplicaciones para diferentes plataformas.
+<table>
+  <tr>
+    <th>Lista de personajes</th>
+    <th>Detalle del personaje</th>
+    <th>Ubicación y episodios</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/lista.png" alt="Lista de personajes" width="260"></td>
+    <td><img src="docs/screenshots/detalle.png" alt="Detalle de Rick Sanchez" width="260"></td>
+    <td><img src="docs/screenshots/episodios.png" alt="Ubicación y episodios de Rick Sanchez" width="260"></td>
+  </tr>
+</table>
 
 ## ✨ Funcionalidades
 
-- Consulta de los primeros 50 Pokémon.
-- Recuperación de información desde PokéAPI.
-- Visualización del nombre e imagen de cada Pokémon.
-- Construcción dinámica de listas.
-- Indicador de carga durante las peticiones HTTP.
-- Manejo de errores de conexión.
-- Botón para actualizar la información.
-- Opción para reintentar una petición fallida.
-- Manejo de errores durante la carga de imágenes.
-- Interfaz basada en Material Design.
+**Lista de personajes**
+- Muestra los 826 personajes del multiverso en tarjetas con imagen, estado,
+  especie, última ubicación y primera aparición.
+- Scroll infinito: carga la siguiente página (20 personajes) al acercarse al final.
+- Tirar hacia abajo para recargar la lista.
+- Tarjetas de esqueleto mientras se hace la primera carga.
 
-## 🛠️ Tecnologías utilizadas
+**Detalle del personaje**
+- Imagen grande con animación *Hero* desde la lista.
+- Etiquetas de estado (con color), especie, género y tipo.
+- Descripción en español generada a partir de los datos del personaje.
+- Origen y última ubicación conocida.
+- Lista de todos los episodios en los que aparece, con código (`T1 · E1`) y
+  fecha de emisión en español (`2 de diciembre de 2013`).
 
-| Tecnología | Propósito |
+**Manejo de errores**
+- Pantalla con botón *Reintentar* si no hay conexión en la primera carga.
+- Si falla una página posterior o los episodios, se muestra un aviso y la
+  opción de reintentar sin perder lo ya cargado.
+- Las imágenes que no cargan muestran un ícono en lugar de romper el diseño.
+- Los valores vacíos o desconocidos de la API se muestran como `-` o `Desconocido`.
+
+**Diseño**
+- Tema oscuro con verde "portal" inspirado en la serie.
+- Diseño adaptable: en pantallas anchas el contenido se centra (máx. 720 px).
+- Respeta el tamaño de texto del sistema (hasta 1.3×).
+
+## 🛠️ Tecnologías
+
+| Tecnología | Uso |
 |---|---|
-| Flutter | Framework de desarrollo multiplataforma |
-| Dart | Lenguaje de programación |
-| Material UI | Componentes de interfaz gráfica |
-| HTTP | Consumo de servicios REST |
-| JSON | Intercambio de información |
-| PokéAPI | Fuente de información de Pokémon |
-| Git | Control de versiones |
-| GitHub | Repositorio de código fuente |
-| Visual Studio Code | Entorno de desarrollo |
-
-## 📋 Requisitos previos
-
-Antes de ejecutar el proyecto, es necesario disponer de:
-
-- Flutter SDK.
-- Dart SDK, incluido con Flutter.
-- Git.
-- Visual Studio Code.
-- Extensión Flutter para Visual Studio Code.
-- Extensión Dart para Visual Studio Code.
-- Conexión a Internet.
-- Android SDK, Xcode o un navegador compatible,
-  dependiendo de la plataforma de ejecución.
-
-### Verificar la instalación
-
-```bash
-flutter --version
-dart --version
-flutter doctor -v
-```
-
-## 🚀 Instalación y ejecución
-
-### 1. Clonar el repositorio
-
-```bash
-git clone https://github.com/jzaldumbide/pokemonapi_flutter.git
-```
-
-### 2. Ingresar al proyecto
-
-```bash
-cd pokemonapi_flutter
-```
-
-### 3. Abrir Visual Studio Code
-
-```bash
-code .
-```
-
-### 4. Instalar las dependencias
-
-```bash
-flutter pub get
-```
-
-### 5. Verificar el código
-
-```bash
-flutter analyze
-```
-
-### 6. Consultar los dispositivos disponibles
-
-```bash
-flutter devices
-```
-
-### 7. Ejecutar la aplicación
-
-```bash
-flutter run
-```
-
-También es posible ejecutar la aplicación desde Visual Studio Code
-presionando F5 y seleccionando el dispositivo correspondiente.
-
-## 💻 Ejecución por plataforma
-
-| Plataforma | Comando |
-|---|---|
-| Android | `flutter run -d <device-id>` |
-| iOS | `flutter run -d <device-id>` |
-| Chrome | `flutter run -d chrome` |
-| macOS | `flutter run -d macos` |
-| Windows | `flutter run -d windows` |
-| Linux | `flutter run -d linux` |
-
-La disponibilidad de cada plataforma depende del sistema operativo,
-la configuración del SDK y las herramientas instaladas.
+| [Flutter](https://flutter.dev/) / Dart | Framework y lenguaje |
+| [`material_ui`](https://pub.dev/packages/material_ui) | Componentes de Material Design 3 |
+| [`http`](https://pub.dev/packages/http) | Peticiones a la API REST |
+| [`intl`](https://pub.dev/packages/intl) | Formato de números y fechas en español |
+| [Rick and Morty API](https://rickandmortyapi.com/documentation) | Fuente de datos |
 
 ## 📂 Estructura del proyecto
 
 ```text
-pokemonapi_flutter/
-│
-├── android/               # Configuración de Android
-├── ios/                   # Configuración de iOS
-├── lib/
-│   └── main.dart          # Código principal de la aplicación
-├── linux/                 # Configuración de Linux
-├── macos/                 # Configuración de macOS
-├── web/                   # Configuración Web
-├── windows/               # Configuración de Windows
-├── test/                  # Pruebas automatizadas
-├── pubspec.yaml           # Configuración y dependencias
-├── pubspec.lock           # Versiones resueltas
-├── analysis_options.yaml # Reglas de análisis estático
-└── README.md              # Documentación
+lib/
+├── main.dart                         # Punto de entrada, tema y manejo de errores de widgets
+├── models/
+│   ├── character.dart                # Personaje y página de resultados
+│   └── episode.dart                  # Episodio
+├── services/
+│   └── rick_and_morty_api.dart       # Cliente HTTP de la API
+├── screens/
+│   ├── character_list_screen.dart    # Lista con scroll infinito y recarga
+│   └── character_detail_screen.dart  # Detalle y episodios
+├── widgets/
+│   ├── character_card.dart           # Tarjeta de la lista
+│   ├── message_view.dart             # Vista de error / mensaje
+│   ├── network_image_box.dart        # Imagen de red con carga y error
+│   └── status_badge.dart             # Punto de color + estado
+├── theme/
+│   └── app_theme.dart                # Colores y tema oscuro
+└── utils/
+    ├── formatters.dart               # Números, fechas y códigos de episodio
+    └── spanish.dart                  # Traducciones y descripción del personaje
+test/
+└── widget_test.dart                  # Pruebas de modelos, formato y widgets
 ```
 
-## 🏗️ Arquitectura de la aplicación
+## 🔌 Endpoints usados
 
-La aplicación utiliza una arquitectura sencilla, adecuada para
-comprender los fundamentos de Flutter y el consumo de servicios REST.
-
-```mermaid
-flowchart TD
-    A[Usuario] --> B[Interfaz Flutter]
-    B --> C[PokemonList - StatefulWidget]
-    C --> D[fetchPokemon]
-    D --> E[Cliente HTTP]
-    E --> F[PokéAPI REST]
-    F --> G[Respuesta JSON]
-    G --> H[Procesamiento de datos]
-    H --> I[setState]
-    I --> J[ListView.builder]
-    J --> A
-```
-
-En esta primera implementación, la interfaz gráfica, el consumo de
-la API y la gestión del estado se encuentran en el archivo main.dart.
-
-Esta decisión permite concentrarse inicialmente en los conceptos
-fundamentales antes de implementar una arquitectura por capas.
-
-## 🌐 Consumo de PokéAPI
-
-PokéAPI es una API REST pública que proporciona información
-relacionada con el universo Pokémon.
-
-No requiere una clave de acceso para las consultas utilizadas
-en este proyecto.
-
-### Endpoint principal
-
-```http
-GET https://pokeapi.co/api/v2/pokemon?limit=50
-```
-
-### Ejemplo simplificado de respuesta
-
-```json
-{
-  "results": [
-    {
-      "name": "bulbasaur",
-      "url": "https://pokeapi.co/api/v2/pokemon/1/"
-    },
-    {
-      "name": "ivysaur",
-      "url": "https://pokeapi.co/api/v2/pokemon/2/"
-    }
-  ]
-}
-```
-
-### Endpoint de detalle
-
-```http
-GET https://pokeapi.co/api/v2/pokemon/1/
-```
-
-El endpoint de detalle permite recuperar información adicional,
-incluyendo imágenes, habilidades, tipos y estadísticas.
-
-### Recuperación de la imagen
-
-```dart
-detailsData['sprites']['front_default']
-```
-
-La aplicación utiliza esta propiedad para mostrar la imagen
-correspondiente a cada Pokémon.
-
-## 🔄 Flujo de funcionamiento
-
-```mermaid
-sequenceDiagram
-    participant U as Usuario
-    participant F as Flutter
-    participant A as PokéAPI
-
-    U->>F: Iniciar aplicación
-    F->>F: initState()
-    F->>F: fetchPokemon()
-    F->>F: Activar indicador de carga
-    F->>A: GET /pokemon?limit=50
-    A-->>F: Lista de Pokémon en JSON
-
-    loop Por cada Pokémon
-        F->>A: GET información detallada
-        A-->>F: Datos e imagen
-    end
-
-    F->>F: Actualizar estado con setState()
-    F-->>U: Mostrar listado de Pokémon
-```
-
-La implementación realiza una petición inicial y hasta 50 peticiones
-adicionales para recuperar los detalles de cada Pokémon.
-
-Este enfoque facilita el aprendizaje de la programación asíncrona,
-aunque puede optimizarse en futuras versiones.
-
-## 🧠 Conceptos fundamentales de Flutter
-
-### StatelessWidget
-
-Representa un widget que no administra un estado mutable propio.
-
-```dart
-class PokemonApp extends StatelessWidget {
-  const PokemonApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Pokémon API',
-      home: const PokemonList(),
-    );
-  }
-}
-```
-
-### StatefulWidget
-
-Permite construir componentes cuya interfaz puede cambiar durante
-la ejecución de la aplicación.
-
-```dart
-class PokemonList extends StatefulWidget {
-  const PokemonList({super.key});
-
-  @override
-  State<PokemonList> createState() => _PokemonListState();
-}
-```
-
-### Gestión del estado
-
-El método setState() notifica a Flutter que el estado del widget
-ha cambiado y que debe reconstruir su interfaz.
-
-```dart
-setState(() {
-  _pokemonList = pokemonWithImages;
-});
-```
-
-### Ciclo de vida
-
-El método initState() se ejecuta cuando se inicializa el objeto
-State asociado al widget.
-
-```dart
-@override
-void initState() {
-  super.initState();
-  fetchPokemon();
-}
-```
-
-### Programación asíncrona
-
-Las peticiones HTTP se realizan mediante Future, async y await.
-
-```dart
-Future<void> fetchPokemon() async {
-  final response = await http.get(url);
-}
-```
-
-El uso de await permite esperar el resultado de una operación
-asíncrona sin bloquear el hilo principal mientras se completa
-la petición.
-
-### Construcción dinámica de listas
-
-```dart
-ListView.builder(
-  itemCount: _pokemonList.length,
-  itemBuilder: (context, index) {
-    final pokemon = _pokemonList[index];
-
-    return ListTile(
-      title: Text(pokemon['name']),
-    );
-  },
-)
-```
-
-## 📦 Gestión de dependencias
-
-Las dependencias del proyecto se encuentran definidas en el
-archivo pubspec.yaml.
-
-| Dependencia | Función |
+| Endpoint | Para qué |
 |---|---|
-| flutter | SDK principal |
-| material_ui | Componentes Material Design |
-| http | Peticiones HTTP |
-| cupertino_icons | Iconografía de Cupertino |
-| flutter_test | Pruebas automatizadas |
-| flutter_lints | Reglas de calidad de código |
+| `GET /api/character?page={n}` | Una página de 20 personajes |
+| `GET /api/episode/{id1,id2,...}` | Varios episodios en una sola petición |
 
-### Actualizar dependencias
+URL base: `https://rickandmortyapi.com/api`
 
-Consultar las versiones disponibles:
+## 🚀 Instalación y ejecución
 
-```bash
-flutter pub outdated
-```
+### Requisitos
 
-Simular una actualización de versiones mayores:
+- Flutter SDK 3.50 o superior (incluye Dart).
+- Android SDK (para Android) o el navegador / plataforma que se quiera usar.
+- Conexión a Internet.
 
 ```bash
-flutter pub upgrade --major-versions --dry-run
-```
-
-Actualizar las dependencias:
-
-```bash
-flutter pub upgrade --major-versions
-```
-
-### Actualizar Flutter
-
-```bash
-flutter channel stable
-flutter upgrade
 flutter doctor -v
 ```
 
-### Migración de Material UI
-
-Dependiendo de la versión de Flutter instalada, el SDK puede
-requerir la biblioteca tradicional:
-
-```dart
-import 'package:flutter/material.dart';
-```
-
-O el paquete independiente:
-
-```dart
-import 'package:material_ui/material_ui.dart';
-```
-
-Para instalar el paquete independiente, cuando sea compatible
-con el SDK utilizado:
+### Pasos
 
 ```bash
-flutter pub add material_ui
+git clone https://github.com/jzaldumbide/pokemonapi_flutter.git
+cd pokemonapi_flutter
+flutter pub get
+flutter run
 ```
 
-Es importante verificar la compatibilidad del SDK y las
-dependencias antes de modificar las importaciones.
-
-### Migración automática de código
+Para elegir un dispositivo concreto:
 
 ```bash
-dart fix --dry-run
-dart fix --apply
-dart format lib
-flutter analyze
+flutter devices
+flutter run -d <device-id>
 ```
 
-## 📱 Generación del APK
-
-Para generar una versión de distribución para Android:
-
-```bash
-flutter build apk --release
-```
-
-El archivo generado normalmente se encuentra en:
-
-```text
-build/app/outputs/flutter-apk/app-release.apk
-```
-
-Para generar un Android App Bundle:
-
-```bash
-flutter build appbundle --release
-```
-
-## 🌍 Generación de la aplicación Web
-
-```bash
-flutter build web --release
-```
-
-Los archivos generados se encuentran en:
-
-```text
-build/web/
-```
-
-Estos archivos pueden desplegarse en un servicio de alojamiento
-Web compatible.
-
-## 🧪 Pruebas y calidad de código
-
-Ejecutar el análisis estático:
+### Pruebas y análisis
 
 ```bash
 flutter analyze
-```
-
-Ejecutar las pruebas automatizadas:
-
-```bash
 flutter test
 ```
 
-Formatear el código:
+## ⚙️ Configuración de Android
 
-```bash
-dart format .
-```
+El proyecto usa:
 
-Las pruebas existentes deben mantenerse alineadas con los
-widgets y funcionalidades de la aplicación.
+| Herramienta | Versión |
+|---|---|
+| Gradle | 9.5.0 |
+| Android Gradle Plugin | 9.3.1 |
+| Kotlin | 2.4.20 |
+| Java (destino de compilación) | 17 |
 
-## 🔧 Solución de problemas
+> **Error `Unsupported class file major version 69`:** aparece cuando se
+> compila con Java 25 y una versión antigua de Gradle. Con las versiones de la
+> tabla el proyecto compila con Java 25. Si se usa otro JDK, se puede indicar
+> a Flutter con `flutter config --jdk-dir=<ruta-del-jdk>`.
 
-### Error al resolver dependencias
+## 🙏 Créditos
 
-```bash
-flutter clean
-flutter pub get
-```
+- Datos e imágenes: [The Rick and Morty API](https://rickandmortyapi.com/).
+- Proyecto base: [jzaldumbide/pokemonapi_flutter](https://github.com/jzaldumbide/pokemonapi_flutter).
 
-### Dependencias desactualizadas
-
-```bash
-flutter pub outdated
-flutter pub upgrade --major-versions
-```
-
-### Error en las importaciones de Dart
-
-Verificar la versión del SDK y las dependencias instaladas:
-
-```bash
-flutter --version
-flutter pub deps
-flutter analyze
-```
-
-Desde Visual Studio Code también se puede ejecutar:
-
-```text
-Dart: Restart Analysis Server
-```
-
-### No se detectan dispositivos
-
-```bash
-flutter doctor -v
-flutter devices
-```
-
-### Problemas de conexión con PokéAPI
-
-- Verificar la conexión a Internet.
-- Comprobar la disponibilidad del endpoint.
-- Revisar el código de estado HTTP.
-- Verificar los permisos de Internet en Android.
-- Revisar los mensajes de error en la consola.
-
-## 🎓 Actividades propuestas para estudiantes
-
-### Nivel 1 – Fundamentos
-
-- [ ] Cambiar los colores de la aplicación.
-- [ ] Mostrar los nombres con la primera letra en mayúscula.
-- [ ] Modificar la cantidad de Pokémon consultados.
-- [ ] Incorporar un contador de Pokémon.
-- [ ] Personalizar el indicador de carga.
-
-### Nivel 2 – Interfaces gráficas
-
-- [ ] Reemplazar ListView por GridView.
-- [ ] Crear tarjetas personalizadas mediante Card.
-- [ ] Incorporar un campo de búsqueda.
-- [ ] Agregar un tema oscuro.
-- [ ] Implementar un diseño adaptable a diferentes pantallas.
-
-### Nivel 3 – Consumo de servicios REST
-
-- [ ] Mostrar el peso y la altura.
-- [ ] Mostrar los tipos de Pokémon.
-- [ ] Consultar las habilidades.
-- [ ] Presentar las estadísticas de combate.
-- [ ] Implementar paginación.
-- [ ] Crear una pantalla de detalle.
-
-### Nivel 4 – Arquitectura de software
-
-- [ ] Crear una clase Pokemon.
-- [ ] Implementar serialización y deserialización JSON.
-- [ ] Separar la lógica de consumo de la API.
-- [ ] Crear una clase PokemonService.
-- [ ] Organizar el código en modelos, servicios y pantallas.
-- [ ] Implementar un mecanismo de gestión de estado.
-
-### Nivel 5 – Optimización y funcionalidades avanzadas
-
-- [ ] Optimizar las peticiones HTTP mediante Future.wait().
-- [ ] Implementar almacenamiento local.
-- [ ] Crear una lista de Pokémon favoritos.
-- [ ] Incorporar caché de imágenes.
-- [ ] Implementar funcionamiento sin conexión.
-- [ ] Incorporar autenticación con Firebase o Supabase.
-- [ ] Implementar pruebas unitarias y de widgets.
-
-## 🏛️ Arquitectura propuesta para futuras versiones
-
-```text
-lib/
-├── main.dart
-├── models/
-│   └── pokemon.dart
-├── services/
-│   └── pokemon_service.dart
-├── screens/
-│   ├── pokemon_list_screen.dart
-│   └── pokemon_detail_screen.dart
-├── widgets/
-│   ├── pokemon_card.dart
-│   ├── loading_widget.dart
-│   └── error_widget.dart
-├── providers/
-│   └── pokemon_provider.dart
-└── utils/
-    └── constants.dart
-```
-
-```mermaid
-flowchart LR
-    A[Presentation] --> B[State Management]
-    B --> C[Services]
-    C --> D[PokéAPI]
-    C --> E[Models]
-    B --> F[Local Storage]
-```
-
-Esta arquitectura constituye una propuesta de evolución del
-proyecto y no corresponde necesariamente a la implementación
-actual.
-
-## 📚 Recursos de aprendizaje
-
-- [Flutter Documentation](https://docs.flutter.dev/)
-- [Dart Documentation](https://dart.dev/)
-- [Flutter Cookbook](https://docs.flutter.dev/cookbook)
-- [Flutter Networking](https://docs.flutter.dev/cookbook/networking/fetch-data)
-- [PokéAPI Documentation](https://pokeapi.co/docs/v2)
-- [HTTP Package](https://pub.dev/packages/http)
-- [Material Design](https://m3.material.io/)
-- [Visual Studio Code](https://code.visualstudio.com/)
-
-## 📝 Historial de versiones
-
-### Versión 1.1.0 – Actualización propuesta
-
-- Actualización de dependencias.
-- Migración de Material UI según compatibilidad del SDK.
-- Mejoras en la gestión del estado.
-- Manejo de errores de conexión.
-- Botón de actualización.
-- Mejoras en la documentación.
-- Incorporación de actividades académicas.
-
-### Versión 1.0.0
-
-- Implementación inicial.
-- Consumo de PokéAPI.
-- Visualización de nombres e imágenes.
-- Gestión básica del estado.
-
-## 👨‍💻 Autor
-
-**Juan Pablo Zaldumbide**
-
-Proyecto académico para la enseñanza de Desarrollo de
-Aplicaciones Móviles.
-
-- GitHub: [@jzaldumbide](https://github.com/jzaldumbide)
-
-## 🙏 Agradecimientos
-
-- Comunidad de Flutter.
-- Comunidad de Dart.
-- Desarrolladores y colaboradores de PokéAPI.
-
-Pokémon y sus personajes pertenecen a sus respectivos
-titulares de derechos.
-
-Este proyecto tiene fines educativos y no está afiliado
-oficialmente con The Pokémon Company.
-
----
-
-⭐ Si este proyecto te ha resultado útil, puedes apoyar el
-repositorio con una estrella en GitHub.
-
-**Learn by building. Build by experimenting.**
+*Rick and Morty* y sus personajes pertenecen a sus respectivos titulares de
+derechos. Este proyecto tiene fines educativos y no está afiliado
+oficialmente con Adult Swim.

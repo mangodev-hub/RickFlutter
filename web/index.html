@@ -18,21 +18,62 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="description" content="Explora los personajes de Rick and Morty: ubicación, descripción en español y episodios en los que aparecen.">
+  <meta name="theme-color" content="#0E1116">
+
+  <!-- Vista previa al compartir el enlace (WhatsApp, Slack, X...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rick and Morty · Personajes">
+  <meta property="og:description" content="Explora los personajes de Rick and Morty: ubicación, descripción en español y episodios en los que aparecen.">
+  <meta property="og:image" content="https://rickandmortyapi.com/api/character/avatar/1.jpeg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Rick and Morty · Personajes">
+  <meta name="twitter:description" content="Explora los personajes de Rick and Morty: ubicación, descripción en español y episodios en los que aparecen.">
+  <meta name="twitter:image" content="https://rickandmortyapi.com/api/character/avatar/1.jpeg">
 
   <!-- iOS meta tags & icons -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="pokemonapi">
+  <meta name="apple-mobile-web-app-title" content="Rick and Morty">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>pokemonapi</title>
+  <title>Rick and Morty</title>
   <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body { margin: 0; height: 100%; background: #0E1116; }
+    #loading {
+      position: fixed; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: #C5C8D0;
+      transition: opacity .3s ease;
+    }
+    #loading .portal {
+      width: 56px; height: 56px; border-radius: 50%;
+      border: 4px solid rgba(151, 206, 76, .2); border-top-color: #97CE4C;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
 </head>
 <body>
+  <!-- Se muestra mientras Flutter arranca y se quita en el primer frame -->
+  <div id="loading" aria-live="polite">
+    <div class="portal"></div>
+    <div>Abriendo el portal…</div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('loading');
+      if (!el) return;
+      el.style.opacity = '0';
+      setTimeout(function () { el.remove(); }, 300);
+    });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
