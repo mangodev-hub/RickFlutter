@@ -1,5 +1,8 @@
 # 🛸 Rick and Morty – Flutter
-
+##  Integrantes
+- Amy Díaz
+- Carlos Puente
+  
 ![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-3.14-0175C2?logo=dart&logoColor=white)
 ![API](https://img.shields.io/badge/API-Rick%20and%20Morty-97CE4C)
